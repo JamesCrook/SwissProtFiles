@@ -10,10 +10,12 @@ It works for any table you can sort. SwissProt is the one I needed.
 
 ## Current Status
 
-It works. There are two queries so far:
+It works. There are four queries so far:
 
 * **lengths** - How many proteins there are of each length. Small enough to fetch it all and draw the curve.
 * **by_length** - Every protein, shortest first: length, accession and entry name.
+* **nearest** - The same proteins in the same order, each with the one most like it, and the score.
+* **relatives** - By accession: each protein with those next to it in a tree of similarities. The similarities are my own, from [SeqQuests](https://github.com/JamesCrook/SeqQuests).
 
 More sort orders may follow, by gene for example. Each one is another copy of the data, so I'm adding them only as I need them.
 
@@ -21,15 +23,16 @@ More sort orders may follow, by gene for example. Each one is another copy of th
 
 ```
 SwissProtData/
-└─ swissprot-91186a/        # one bake. The name is a hash of what is in it
-   ├─ lengths/
-   │  ├─ index.json         # columns, row count, and the first length in each file
-   │  ├─ 0.json             # rows, up to 1,000 to a file
-   │  └─ ...
-   └─ by_length/
-      ├─ index.json
-      ├─ 0.json
-      └─ ...
+├─ lengths/
+│  ├─ index.json         # columns, row count, and the first length in each file
+│  ├─ 0.json             # rows, up to 1,000 to a file
+│  └─ ...
+├─ by_length/
+│  ├─ index.json
+│  ├─ 0.json
+│  └─ ...
+├─ nearest/
+└─ relatives/
 ```
 
 A row in `by_length` looks like this:
@@ -45,14 +48,14 @@ A row in `by_length` looks like this:
 3. Fetch just those.
 
 ```js
-const at = 'https://raw.githubusercontent.com/JamesCrook/SwissProtFiles/HEAD/SwissProtData/swissprot-91186a/by_length/';
+const at = 'https://raw.githubusercontent.com/JamesCrook/SwissProtFiles/HEAD/SwissProtData/by_length/';
 const index = await (await fetch(at + 'index.json')).json();
 const rows = await (await fetch(at + '0.json')).json();    // the 1,000 shortest
 ```
 
 One length can run on over several files, so start from the file before the first match.
 
-The files in a bake never change. New data gets a new folder with a new name. If you want to build on this, take a copy, as I may remove old bakes.
+The address above always has the latest files. If you want ones that never change, put a commit hash in place of `HEAD`.
 
 ## Credit
 

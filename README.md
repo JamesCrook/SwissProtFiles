@@ -21,7 +21,7 @@ More sort orders may follow, by gene for example. Each one is another copy of th
 
 ```
 SwissProtData/
-└─ swissprot-xxxxxx/        # one bake. The name is a hash of what is in it
+└─ swissprot-fbc4ae/        # one bake. The name is a hash of what is in it
    ├─ lengths/
    │  ├─ index.json         # columns, row count, and the first length in each file
    │  ├─ 0.json             # rows, up to 1,000 to a file
@@ -35,7 +35,7 @@ SwissProtData/
 A row in `by_length` looks like this:
 
 ```
-[35213,"Q8WZ42","TITIN_HUMAN"]
+[34350,"Q8WZ42","TITIN_HUMAN"]
 ```
 
 ## Using it
@@ -45,7 +45,7 @@ A row in `by_length` looks like this:
 3. Fetch just those.
 
 ```js
-const at = 'https://raw.githubusercontent.com/JamesCrook/SwissProtFiles/HEAD/SwissProtData/swissprot-xxxxxx/by_length/';
+const at = 'https://raw.githubusercontent.com/JamesCrook/SwissProtFiles/HEAD/SwissProtData/swissprot-fbc4ae/by_length/';
 const index = await (await fetch(at + 'index.json')).json();
 const rows = await (await fetch(at + '0.json')).json();    // the 1,000 shortest
 ```
@@ -56,7 +56,7 @@ The files in a bake never change. New data gets a new folder with a new name. If
 
 ## Credit
 
-The data is from [UniProtKB/Swiss-Prot](https://www.uniprot.org/), by the UniProt Consortium, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I've selected columns, sorted them and split them into files. If you use the data, please credit UniProt.
+The data is from [UniProtKB/Swiss-Prot](https://www.uniprot.org/), by the UniProt Consortium, release 2025_04 (573,661 proteins, downloaded 27-Oct-2025), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I've selected columns, sorted them and split them into files. If you use the data, please credit UniProt.
 
 Not an official UniProt project. For the full entry on any protein, go to UniProt with its accession.
 
